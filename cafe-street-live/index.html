@@ -872,10 +872,11 @@ const params = new URLSearchParams(location.search);
 let frozen = params.has('t') ? parseFloat(params.get('t')) : null;
 const t0 = performance.now();
 function frame(now) {
+  requestAnimationFrame(frame);
+  if (window.__capture) return;            // frame capture drives rendering via renderAt()
   const t = frozen ?? (((now - t0) / 1000) % LOOP);
   update(t);
   composer.render();
-  requestAnimationFrame(frame);
 }
 // deterministic frame access for video capture: window.renderAt(seconds)
 window.renderAt = t => { frozen = ((t % LOOP) + LOOP) % LOOP; update(frozen); composer.render(); };
